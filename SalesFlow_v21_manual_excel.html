@@ -1031,8 +1031,14 @@
         if(needsAdditions){
           const modelKey=p=>String(p.model||'').trim().toLocaleLowerCase('en-US').replace(/\s+/g,' ');
           for(const product of catalogAdditions){
-            if(catalog.some(p=>modelKey(p)===modelKey(product)))continue;
-            const id=catalog.some(p=>p.id===product.id)?'import-20261202-'+product.id:product.id;
+            const existingModel=catalog.findIndex(p=>modelKey(p)===modelKey(product));
+            if(existingModel>=0){
+              catalog[existingModel]={...catalog[existingModel],category:product.category,model:product.model,price:product.price,commission:product.commission,note:product.note};
+              continue;
+            }
+            const oldV80Fe=catalog.findIndex(p=>p.id==='p-085'&&modelKey(p)==='v80 fe 5g 12/512');
+            if(product.id==='p-085'&&oldV80Fe>=0){catalog[oldV80Fe]={...product};continue;}
+            const id=catalog.some(p=>p.id===product.id)?'import-20261203-'+product.id:product.id;
             catalog.push({...product,id});
           }
         }
