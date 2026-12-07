@@ -1,4 +1,4 @@
-const CACHE_NAME = 'payment-report-pwa-2';
+const CACHE_NAME = 'payment-report-pwa-3';
 const APP_FILES = [
   './',
   './index.html',
